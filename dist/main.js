@@ -1,4 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const questions_js_1 = require("./modules/questions.js");
-console.log((0, questions_js_1.fetchQuestions)());
+import { fetchQuestions } from "./modules/questions.js";
+console.log(fetchQuestions());
+import { initUI } from "./modules/ui.js";
+initUI();

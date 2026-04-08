@@ -1,6 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.fetchQuestions = fetchQuestions;
 class Question {
     constructor(category, question, options, answer, difficulty) {
         this.category = category;
@@ -16,7 +13,7 @@ class Question {
         return this.answer;
     }
 }
-async function fetchQuestions() {
+export async function fetchQuestions() {
     let questions = [];
     const response = await fetch('questions.json');
     const data = await response.json();

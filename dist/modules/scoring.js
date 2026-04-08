@@ -1,8 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.leaderboard = void 0;
-exports.calculateScore = calculateScore;
-exports.leaderboard = [];
+export let leaderboard = [];
 function assignPoints(question) {
     switch (question.difficulty) {
         default:
@@ -16,24 +12,40 @@ function assignPoints(question) {
             break;
     }
 }
-async function calculateScore(questions, answers, name) {
+export function calculateScore(questions, answers, name) {
     const score = {};
-    let counter = 0;
-    questions.forEach(question => {
+    let totalPoints = 0;
+    let maxPoints = 0;
+    questions.forEach((question, index) => {
         if (!score[question.category]) {
-            score[question.category] = { totalScore: 0, totalPoints: 0, maxPoints: 0 };
+            score[question.category] = {
+                totalScore: 0,
+                totalPoints: 0,
+                maxPoints: 0
+            };
         }
-        if (question.answer == answers[counter]) {
-            score[question.category].totalPoints += assignPoints(question);
+        const points = assignPoints(question);
+        score[question.category].maxPoints += points;
+        maxPoints += points;
+        if (question.answer == answers[index]) {
+            score[question.category].totalPoints += points;
+            totalPoints += points;
         }
-        score[question.category].maxPoints += assignPoints(question);
-        counter++;
-        score[question.category].totalScore = Math.round((score[question.category].totalPoints / score[question.category].maxPoints) * 100);
+        score[question.category].totalScore = Math.round((score[question.category].totalPoints /
+            score[question.category].maxPoints) * 100);
     });
-    const playerData = {
-        name: name,
-        score: score
+    const percentage = maxPoints > 0
+        ? Math.round((totalPoints / maxPoints) * 100)
+        : 0;
+    const result = {
+        categoryScores: score,
+        totalPoints,
+        maxPoints,
+        percentage
     };
-    exports.leaderboard.push(playerData);
-    return score;
+    leaderboard.push({
+        name,
+        score
+    });
+    return result;
 }
